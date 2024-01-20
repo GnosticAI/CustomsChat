@@ -20,7 +20,7 @@ def generate_response(openai_api_key, query_text):
         return  answer, docs
 
 # Page title
-st.set_page_config(page_title='🔗 Query Latest Ruling in Customs, Central Excise, Service Tax and GST:')
+st.set_page_config(page_title='🔗 Gnostic AI:')
 st.title('🔗 Customs Chat')
 st.info("All about Indian Customs")
 # Query text
