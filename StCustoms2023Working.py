@@ -6,15 +6,18 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 
 
 DB_FAISS_PATH = 'db_faiss_customstxt'
+COHERE_API_KEY = 'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
+# the func takes query and key and returns the retrieved texts
+llm = Cohere(model="command-nightly", cohere_api_key="DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH")
 
-def generate_response(openai_api_key, query_text):
+def generate_response(query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
         #embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
         dbFaiss = FAISS.load_local(DB_FAISS_PATH, embeddings)
         # Create retriever interface to retrieve top 4 results of vector search
         retrieverFaiss = dbFaiss.as_retriever(search_kwargs={"k": 4})
         print("Create QA chain")
-        qa = RetrievalQA.from_chain_type(llm=OpenAI(openai_api_key=openai_api_key), chain_type='stuff', retriever=retrieverFaiss, return_source_documents=True)
+        qa = RetrievalQA.from_chain_type(llm=llm, chain_type='stuff', retriever=retrieverFaiss, return_source_documents=True)
         res =  qa(query_text)
         answer, docs = res['result'], res['source_documents']
         return  answer, docs
@@ -31,14 +34,14 @@ st.info("Developed by Suvir Misra")
 result = []
 
 with st.form('myform', clear_on_submit=True):
-    openai_api_key = st.text_input('OpenAI API Key', type='password', disabled=not (query_text))
+    
     submitted = st.form_submit_button('Submit', disabled=not(query_text))
-    if submitted and openai_api_key.startswith('sk-'):
+    if submitted:
         with st.spinner('Calculating...'):
             print("now generating response")
-            response = generate_response(openai_api_key, query_text)
+            response = generate_response(query_text)
             result = response
-            del openai_api_key
+            
 
 if len(result):
     st.info(result[0])
