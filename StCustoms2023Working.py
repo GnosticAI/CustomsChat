@@ -12,7 +12,7 @@ COHERE_API_KEY = 'DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH'
 OPENAI_API_KEY = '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'
 # the func takes query and key and returns the retrieved texts
 #llm = Cohere(model="command-nightly", cohere_api_key="DlRqQIMjI2p4AnqtFpTk9TiiAfFp2cwCMr1URCPH")
-llm = ChatOpenAI(model_name="gpt-3.5-turbo", openai_api_key=OPENAI_API_KEY)
+llm = ChatOpenAI(model="gpt-3.5-turbo", api_key=OPENAI_API_KEY)
 
 def generate_response(query_text):
         embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
